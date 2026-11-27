@@ -36,12 +36,17 @@ in
         cache.enable = true;
       };
 
-      home-manager.users.${username}.catppuccin = {
-        enable = true;
-        autoEnable = true;
-        inherit (cfg) flavor;
-        cursors.enable = true;
-        cache.enable = true;
+      home-manager.users.${username} = {
+        catppuccin = {
+          enable = true;
+          autoEnable = true;
+          inherit (cfg) flavor;
+          cursors.enable = true;
+          cache.enable = true;
+        };
+
+        # catppuccin.cursors fills home.pointerCursor; generation must be enabled explicitly
+        home.pointerCursor.enable = true;
       };
     })
   ];

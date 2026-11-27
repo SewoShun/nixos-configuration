@@ -17,6 +17,8 @@ in
 
     home-manager.users.${username}.programs.nushell = {
       enable = true;
+      # Load home.sessionVariables (e.g. EDITOR from mitos) into the login shell
+      loadSessionVariables = true;
       extraConfig = ''
         ${lib.getExe pkgs.fastfetch}
       '';
