@@ -27,7 +27,7 @@ in
         fish.enable = true;
         gh.enable = true;
         git.enable = true;
-        helix.enable = true;
+        mitos.enable = true;
         jujutsu.enable = true;
         nushell.enable = true;
         ripgrep.enable = true;

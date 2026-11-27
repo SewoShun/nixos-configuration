@@ -1,0 +1,7 @@
+[language-server.rust-analyzer.config.rust-analyzer.files]
+exclude = [".direnv"]
+
+[[language]]
+name = "nix"
+auto-format = true
+formatter = { command = "nixfmt" }
