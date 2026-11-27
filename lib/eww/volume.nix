@@ -10,5 +10,7 @@ pkgs.writeShellApplication {
     pulseaudio
     wireplumber
   ];
-  text = builtins.readFile ../config/eww-scripts/volume-state.sh + builtins.readFile ../config/eww-scripts/volume.sh;
+  text =
+    builtins.readFile ../../config/eww-scripts/volume-state.sh
+    + builtins.readFile ../../config/eww-scripts/volume.sh;
 }

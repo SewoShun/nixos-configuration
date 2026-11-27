@@ -11,5 +11,5 @@ pkgs.writeShellApplication {
     jq
     niri
   ];
-  text = builtins.readFile ../config/eww-scripts/workspaces.sh;
+  text = builtins.readFile ../../config/eww-scripts/workspaces.sh;
 }

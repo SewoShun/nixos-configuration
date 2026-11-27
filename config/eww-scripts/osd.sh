@@ -17,8 +17,7 @@ show() {
 
   active=$(eww active-windows)
   if ! grep -q '^osd:' <<<"$active"; then
-    # GTK has no primary monitor under niri, so name the focused output explicitly
-    output=$(niri msg --json focused-output | jq -r '.name // empty') || output=
+    output=$(focused_output)
     # a concurrent key press may have opened it already; that must not skip the timer reset below
     eww open osd ${output:+--screen "$output"} || true
   fi

@@ -11,5 +11,5 @@ pkgs.writeShellApplication {
     eww
     jq
   ];
-  text = builtins.readFile ../config/eww-scripts/bar.sh;
+  text = builtins.readFile ../../config/eww-scripts/bar.sh;
 }

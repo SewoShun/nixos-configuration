@@ -11,7 +11,6 @@ window=$2
 if eww active-windows | grep -q "^$window:"; then
   eww close "$window"
 else
-  # GTK has no primary monitor under niri, so name the focused output explicitly
-  output=$(niri msg --json focused-output | jq -r '.name // empty') || output=
+  output=$(focused_output)
   eww open "$window" ${output:+--screen "$output"}
 fi

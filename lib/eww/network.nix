@@ -10,5 +10,5 @@ pkgs.writeShellApplication {
     jq
     networkmanager
   ];
-  text = builtins.readFile ../config/eww-scripts/network.sh;
+  text = builtins.readFile ../../config/eww-scripts/network.sh;
 }

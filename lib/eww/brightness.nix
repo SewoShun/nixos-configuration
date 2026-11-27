@@ -8,5 +8,5 @@ pkgs.writeShellApplication {
     inotify-tools
     jq
   ];
-  text = builtins.readFile ../config/eww-scripts/brightness.sh;
+  text = builtins.readFile ../../config/eww-scripts/brightness.sh;
 }
