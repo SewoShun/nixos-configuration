@@ -16,8 +16,8 @@ in
       enable = true;
       settings = {
         fonts = {
-          family = "MonaspiceNe NF";
-          size = 16;
+          family = "Moralerspace Neon HW";
+          size = 17;
           features = [
             "calt"
             "-ss01"

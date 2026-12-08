@@ -16,5 +16,6 @@
     nerd-fonts."m+"
     nerd-fonts.victor-mono
     nerd-fonts.monaspace
+    moralerspace-hw
   ];
 }
