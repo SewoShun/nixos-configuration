@@ -2,22 +2,30 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 let
   cfg = config.my.services.fcitx5;
   inherit (config.my.constants) username;
+  kanaemi = inputs.kanaemi.packages.${pkgs.stdenv.hostPlatform.system}.kanaemi;
 in
 {
   options.my.services.fcitx5 = {
     enable = lib.mkEnableOption "fcitx5";
-    skk.enable = lib.mkOption {
+    kanaemi.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
     };
   };
 
   config = lib.mkIf cfg.enable {
+    nix.settings = lib.mkIf cfg.kanaemi.enable {
+      substituters = [ "https://kanaemi.cachix.org" ];
+      trusted-substituters = [ "https://kanaemi.cachix.org" ];
+      trusted-public-keys = [ "kanaemi.cachix.org-1:TIkDbHQ6HmPzHQBXdOVhLSTff2LiCWJOJhKdIUWC238=" ];
+    };
+
     home-manager.users.${username} = {
       i18n.inputMethod = {
         enable = true;
@@ -41,37 +49,18 @@ in
                   };
                   "Groups/0/Items/0".Name = "keyboard-us";
                 };
-                addons.skk.globalSection = {
-                  Rule = "azik";
-                  InitialInputMode = "Latin";
-                  EggLikeNewLine = true;
-                };
               };
             };
 
-            skk = {
-              addons = [ pkgs.fcitx5-skk ];
-              settings = {
-                inputMethod = {
-                  "Groups/0".DefaultIM = "skk";
-                  "Groups/0/Items/1".Name = "skk";
-                };
-                addons.skk.globalSection = {
-                  Rule = "azik";
-                  InitialInputMode = "Latin";
-                  EggLikeNewLine = true;
-                };
+            kanaemiSettings = {
+              addons = [ kanaemi ];
+              settings.inputMethod = {
+                "Groups/0".DefaultIM = "kanaemi";
+                "Groups/0/Items/1".Name = "kanaemi";
               };
             };
           in
-          lib.recursiveUpdate base (if cfg.skk.enable then skk else { });
-      };
-
-      xdg.dataFile."fcitx5/skk/dictionary_list" = {
-        enable = cfg.skk.enable;
-        text = ''
-          type=server,host=localhost,port=1178,encoding=EUC-JP
-        '';
+          lib.recursiveUpdate base (if cfg.kanaemi.enable then kanaemiSettings else { });
       };
     };
   };

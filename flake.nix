@@ -10,6 +10,7 @@
     claude-desktop.inputs.nixpkgs.follows = "nixpkgs";
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
+    kanaemi.url = "github:kanaemi-app/kanaemi/v1.1.2";
     mitos.url = "github:mitos-editor/mitos";
     mitos.inputs.nixpkgs.follows = "nixpkgs";
     niri.url = "github:sodiboo/niri-flake";
@@ -21,8 +22,6 @@
     ragenix.inputs.nixpkgs.follows = "nixpkgs";
     xremap.url = "github:xremap/nix-flake";
     xremap.inputs.nixpkgs.follows = "nixpkgs";
-    yaskkserv2-nix.url = "github:SewoShun/yaskkserv2-nix";
-    yaskkserv2-nix.inputs.nixpkgs.follows = "nixpkgs";
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
     zen-browser.inputs.home-manager.follows = "home-manager";

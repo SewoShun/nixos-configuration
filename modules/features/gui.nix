@@ -19,7 +19,6 @@ in
         fcitx5.enable = true;
         kmscon.enable = true;
         greetd.enable = true;
-        yaskkserv2.enable = true;
       };
 
       programs = {
