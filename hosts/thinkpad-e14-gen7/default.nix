@@ -70,6 +70,7 @@
       "resume_offset=16377208"
     ];
     resumeDevice = "/dev/disk/by-uuid/769e63fb-d3c5-4819-a5a1-10a2bd0a9cb6";
+    tmp.useTmpfs = true;
   };
 
   services.fprintd.enable = true;
