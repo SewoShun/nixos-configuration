@@ -11,7 +11,7 @@ let
   system = pkgs.stdenv.hostPlatform.system;
 
   claudeDesktopRaw = inputs.claude-desktop.packages.${system}.default.override {
-    electron = pkgs.electron_44;
+    electron = pkgs.electron_45;
   };
   claudeDesktop = pkgs.symlinkJoin {
     name = "claude-desktop-extra-fixed";
