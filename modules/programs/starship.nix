@@ -15,7 +15,6 @@ in
     home-manager.users.${username}.programs.starship = {
       enable = true;
       enableZshIntegration = true;
-      enableNushellIntegration = true;
       settings = {
         env_var = {
           GHQ_LOOK = {

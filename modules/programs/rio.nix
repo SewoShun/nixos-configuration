@@ -6,7 +6,6 @@
 let
   cfg = config.my.programs.rio;
   inherit (config.my.constants) username;
-  homeConfig = config.home-manager.users.${username};
 in
 {
   options.my.programs.rio.enable = lib.mkEnableOption "rio";
@@ -34,7 +33,6 @@ in
           ];
         };
         hide-mouse-cursor-when-typing = true;
-        shell.program = lib.getExe homeConfig.programs.nushell.package;
         window.decorations = "Disabled";
       };
     };

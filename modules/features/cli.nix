@@ -7,14 +7,13 @@
 let
   cfg = config.my.features.cli;
   inherit (config.my.constants) username;
-  homeConfig = config.home-manager.users.${username};
 in
 {
   options.my.features.cli.enable = lib.mkEnableOption "cli";
 
   config = lib.mkIf cfg.enable {
     my = {
-      user.defaultUserShell = homeConfig.programs.nushell.package;
+      user.defaultUserShell = pkgs.fish;
 
       services.pueue.enable = true;
 
@@ -29,7 +28,6 @@ in
         git.enable = true;
         mitos.enable = true;
         jujutsu.enable = true;
-        nushell.enable = true;
         ripgrep.enable = true;
         skim.enable = true;
         starship.enable = true;
@@ -55,7 +53,6 @@ in
       ];
 
       programs = {
-        carapace.enable = true;
         bottom.enable = true;
         docker-cli.enable = true;
       };
