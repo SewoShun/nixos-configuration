@@ -40,6 +40,7 @@
 
     boot = {
       zswap.enable = true;
+      bootvine.enable = true;
       limine.enable = true;
     };
 
